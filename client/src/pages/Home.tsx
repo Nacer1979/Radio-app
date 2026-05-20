@@ -6,6 +6,9 @@ import RadioPlayer from "@/components/RadioPlayer";
 import StationList from "@/components/StationList";
 import SearchAndFilter from "@/components/SearchAndFilter";
 import SleepTimer from "@/components/SleepTimer";
+import LanguageSelector from "@/components/LanguageSelector";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 import {
   radioStations,
   RadioStation,
@@ -13,6 +16,9 @@ import {
 } from "@/lib/stations";
 
 export default function Home() {
+  const { language, isRTL } = useLanguage();
+  const t = (key: string) => getTranslation(language, key as any);
+  
   const [currentStation, setCurrentStation] = useState<RadioStation | null>(
     null
   );
@@ -125,6 +131,13 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
+      <div className="bg-background border-b border-border">
+        <div className="container py-3 flex items-center justify-between">
+          <div></div>
+          <LanguageSelector />
+        </div>
+      </div>
+
       <div
         className="relative w-full h-64 md:h-80 bg-cover bg-center overflow-hidden"
         style={{
