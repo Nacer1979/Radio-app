@@ -30,7 +30,7 @@ export default function RadioPlayer({
 
     if (station && isPlaying) {
       setIsLoading(true);
-      audio.src = station.url;
+      audio.src = station.streamUrl;
       audio.volume = volume / 100;
       audio.play().catch(() => {
         setIsLoading(false);
