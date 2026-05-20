@@ -55,7 +55,7 @@ export default function SearchAndFilter({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Categories</SelectItem>
-            {categories.map((cat) => (
+            {categories.map((cat: string) => (
               <SelectItem key={cat} value={cat}>
                 {cat}
               </SelectItem>
@@ -69,7 +69,7 @@ export default function SearchAndFilter({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Languages</SelectItem>
-            {languages.map((lang) => (
+            {languages.map((lang: string) => (
               <SelectItem key={lang} value={lang}>
                 {lang}
               </SelectItem>
@@ -83,7 +83,7 @@ export default function SearchAndFilter({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Countries</SelectItem>
-            {countries.map((country) => (
+            {countries.map((country: string) => (
               <SelectItem key={country} value={country}>
                 {country}
               </SelectItem>

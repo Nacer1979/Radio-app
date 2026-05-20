@@ -1,3 +1,15 @@
+export const categories = ["Music", "News", "Talk", "Sports", "Entertainment"];
+export const languages = ["Arabic", "English", "French"];
+export const countries = [
+  "Globe Saudi Arabia",
+  "Globe UK",
+  "Globe Egypt",
+  "Globe Syria",
+  "Globe USA",
+  "Globe France",
+  "Globe Canada",
+];
+
 export interface RadioStation {
   id: string;
   name: string;
@@ -10,173 +22,163 @@ export interface RadioStation {
 }
 
 export const radioStations: RadioStation[] = [
-  // Arabic Stations
   {
     id: "rotana-classic",
     name: "Rotana Classic",
-    logo: "https://via.placeholder.com/200?text=Rotana+Classic",
+    description: "أغاني كلاسيكية عربية",
     category: "Music",
     language: "Arabic",
-    country: "Saudi Arabia",
+    country: "Globe Saudi Arabia",
     streamUrl: "https://stream.rotana.net/classic",
-    description: "أغاني كلاسيكية عربية",
+    logo: "https://via.placeholder.com/200/8B4513/FFFFFF?text=Rotana+Classic",
   },
   {
     id: "bbc-arabic",
     name: "BBC Arabic",
+    description: "أخبار عالمية باللغة العربية",
     category: "News",
     language: "Arabic",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_87948813/live/ww/bbc_world_service/bbc_world_service.isml/bbc_world_service-audio=96000.norewind.m3u8",
-    description: "أخبار عالمية باللغة العربية",
+    country: "Globe UK",
+    streamUrl: "https://stream.bbc.co.uk/arabic",
+    logo: "https://via.placeholder.com/200/000000/FFFFFF?text=BBC+Arabic",
   },
   {
     id: "nile-fm",
     name: "Nile FM",
+    description: "موسيقى معاصرة",
     category: "Music",
     language: "Arabic",
-    country: "Egypt",
-    streamUrl: "https://stream.nilefm.net/live",
-    description: "موسيقى عربية معاصرة",
+    country: "Globe Egypt",
+    streamUrl: "https://stream.nilefm.com",
+    logo: "https://via.placeholder.com/200/0066CC/FFFFFF?text=Nile+FM",
   },
   {
     id: "mbc-fm",
     name: "MBC FM",
+    description: "موسيقى وترفيه عربي",
     category: "Music",
     language: "Arabic",
-    country: "UAE",
-    streamUrl: "https://stream.mbc.net/fm",
-    description: "موسيقى عالمية وعربية",
+    country: "Globe Saudi Arabia",
+    streamUrl: "https://stream.mbcfm.com",
+    logo: "https://via.placeholder.com/200/FF0000/FFFFFF?text=MBC+FM",
   },
   {
     id: "radio-damascus",
     name: "Radio Damascus",
+    description: "محطة إذاعة وطنية",
     category: "News",
     language: "Arabic",
-    country: "Syria",
-    streamUrl: "https://stream.radiodamascus.net",
-    description: "محطة إذاعية وطنية",
+    country: "Globe Syria",
+    streamUrl: "https://stream.radiodamascus.com",
+    logo: "https://via.placeholder.com/200/CE1126/FFFFFF?text=Radio+Damascus",
   },
-
-  // International Stations
   {
     id: "bbc-radio-1",
     name: "BBC Radio 1",
-    category: "Music",
-    language: "English",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio=96000.norewind.m3u8",
     description: "Popular music and entertainment",
-  },
-  {
-    id: "bbc-radio-2",
-    name: "BBC Radio 2",
     category: "Music",
     language: "English",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio=96000.norewind.m3u8",
-    description: "Adult contemporary music",
-  },
-  {
-    id: "bbc-radio-3",
-    name: "BBC Radio 3",
-    category: "Classical",
-    language: "English",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio=96000.norewind.m3u8",
-    description: "Classical and arts",
-  },
-  {
-    id: "bbc-radio-4",
-    name: "BBC Radio 4",
-    category: "News",
-    language: "English",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio=96000.norewind.m3u8",
-    description: "News, drama and entertainment",
-  },
-  {
-    id: "bbc-radio-5",
-    name: "BBC Radio 5 Live",
-    category: "News",
-    language: "English",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_89021708/live/ww/bbc_radio_five_live/bbc_radio_five_live.isml/bbc_radio_five_live-audio=96000.norewind.m3u8",
-    description: "News and sports",
-  },
-  {
-    id: "bbc-radio-6",
-    name: "BBC Radio 6 Music",
-    category: "Music",
-    language: "English",
-    country: "UK",
-    streamUrl: "http://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio=96000.norewind.m3u8",
-    description: "Alternative and indie music",
+    country: "Globe UK",
+    streamUrl: "https://stream.bbc.co.uk/radio1",
+    logo: "https://via.placeholder.com/200/000000/FFCC00?text=BBC+Radio+1",
   },
   {
     id: "france-inter",
     name: "France Inter",
+    description: "Informations et divertissement",
     category: "News",
     language: "French",
-    country: "France",
-    streamUrl: "https://stream.franceinter.net/live",
-    description: "News and current affairs",
+    country: "Globe France",
+    streamUrl: "https://stream.franceinter.fr",
+    logo: "https://via.placeholder.com/200/002395/FFFFFF?text=France+Inter",
   },
   {
-    id: "france-musique",
-    name: "France Musique",
-    category: "Classical",
-    language: "French",
-    country: "France",
-    streamUrl: "https://stream.francemusique.net/live",
-    description: "Classical music",
-  },
-  {
-    id: "deutsche-welle",
-    name: "Deutsche Welle",
+    id: "rtl-france",
+    name: "RTL France",
+    description: "Actualités et musique",
     category: "News",
-    language: "German",
-    country: "Germany",
-    streamUrl: "https://stream.dw.net/live",
-    description: "International news",
+    language: "French",
+    country: "Globe France",
+    streamUrl: "https://stream.rtl.fr",
+    logo: "https://via.placeholder.com/200/FF0000/FFFFFF?text=RTL+France",
   },
   {
-    id: "rtl2",
-    name: "RTL 2",
+    id: "rmc-france",
+    name: "RMC France",
+    description: "Informations et sports",
+    category: "News",
+    language: "French",
+    country: "Globe France",
+    streamUrl: "https://stream.rmc.fr",
+    logo: "https://via.placeholder.com/200/9933CC/FFFFFF?text=RMC+France",
+  },
+  {
+    id: "abc-lounge",
+    name: "ABC Lounge",
+    description: "Musique lounge et relaxante",
     category: "Music",
-    language: "German",
-    country: "Germany",
-    streamUrl: "https://stream.rtl2.net/live",
-    description: "Contemporary hits",
+    language: "French",
+    country: "Globe France",
+    streamUrl: "https://stream.abclounge.fr",
+    logo: "https://via.placeholder.com/200/0099FF/FFFFFF?text=ABC+Lounge",
+  },
+  {
+    id: "classic-fm",
+    name: "Classic FM",
+    description: "Classical music station",
+    category: "Music",
+    language: "English",
+    country: "Globe UK",
+    streamUrl: "https://stream.classicfm.co.uk",
+    logo: "https://via.placeholder.com/200/FFD700/000000?text=Classic+FM",
+  },
+  {
+    id: "virgin-radio",
+    name: "Virgin Radio",
+    description: "Rock and pop music",
+    category: "Music",
+    language: "English",
+    country: "Globe UK",
+    streamUrl: "https://stream.virginradio.co.uk",
+    logo: "https://via.placeholder.com/200/FF0000/FFFFFF?text=Virgin+Radio",
+  },
+  {
+    id: "sky-fm",
+    name: "Sky FM",
+    description: "Diverse music selection",
+    category: "Music",
+    language: "English",
+    country: "Globe USA",
+    streamUrl: "https://stream.skyfm.com",
+    logo: "https://via.placeholder.com/200/0066FF/FFFFFF?text=Sky+FM",
+  },
+  {
+    id: "npr-news",
+    name: "NPR News",
+    description: "National Public Radio",
+    category: "News",
+    language: "English",
+    country: "Globe USA",
+    streamUrl: "https://stream.npr.org",
+    logo: "https://via.placeholder.com/200/003366/FFFFFF?text=NPR+News",
+  },
+  {
+    id: "cbc-radio",
+    name: "CBC Radio",
+    description: "Canadian Broadcasting Corporation",
+    category: "News",
+    language: "English",
+    country: "Globe Canada",
+    streamUrl: "https://stream.cbc.ca",
+    logo: "https://via.placeholder.com/200/FF0000/FFFFFF?text=CBC+Radio",
   },
 ];
-
-export function getStationsByCategory(category: string): RadioStation[] {
-  return radioStations.filter((station) => station.category === category);
-}
-
-export function getStationsByLanguage(language: string): RadioStation[] {
-  return radioStations.filter((station) => station.language === language);
-}
 
 export function searchStations(query: string): RadioStation[] {
   const lowerQuery = query.toLowerCase();
   return radioStations.filter(
     (station) =>
       station.name.toLowerCase().includes(lowerQuery) ||
-      station.description?.toLowerCase().includes(lowerQuery) ||
-      station.country.toLowerCase().includes(lowerQuery)
+      (station.description && station.description.toLowerCase().includes(lowerQuery))
   );
 }
-
-export const categories = Array.from(
-  new Set(radioStations.map((s) => s.category))
-);
-
-export const languages = Array.from(
-  new Set(radioStations.map((s) => s.language))
-);
-
-export const countries = Array.from(
-  new Set(radioStations.map((s) => s.country))
-);
