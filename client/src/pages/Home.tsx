@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Heart, Radio } from "lucide-react";
+import { Heart, Radio, Clock } from "lucide-react";
 import RadioPlayer from "@/components/RadioPlayer";
 import StationList from "@/components/StationList";
 import SearchAndFilter from "@/components/SearchAndFilter";
+import SleepTimer from "@/components/SleepTimer";
 import {
   radioStations,
   RadioStation,
@@ -25,6 +26,9 @@ export default function Home() {
   const [selectedLanguage, setSelectedLanguage] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState("all");
   const [activeTab, setActiveTab] = useState("browse");
+  const [sleepTimerOpen, setSleepTimerOpen] = useState(false);
+  const [sleepTimerMinutes, setSleepTimerMinutes] = useState<number | null>(null);
+  const [sleepTimerInterval, setSleepTimerInterval] = useState<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     localStorage.setItem("radioFavorites", JSON.stringify(favorites));
@@ -86,6 +90,39 @@ export default function Home() {
     setSelectedCountry("all");
   };
 
+  const handleSetSleepTimer = (minutes: number) => {
+    if (sleepTimerInterval) {
+      clearInterval(sleepTimerInterval);
+    }
+    setSleepTimerMinutes(minutes);
+    const interval = setInterval(() => {
+      setSleepTimerMinutes((prev) => {
+        if (prev === null || prev <= 1) {
+          setIsPlaying(false);
+          clearInterval(interval);
+          return null;
+        }
+        return prev - 1;
+      });
+    }, 60000);
+    setSleepTimerInterval(interval);
+  };
+
+  const handleCancelSleepTimer = () => {
+    if (sleepTimerInterval) {
+      clearInterval(sleepTimerInterval);
+    }
+    setSleepTimerMinutes(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (sleepTimerInterval) {
+        clearInterval(sleepTimerInterval);
+      }
+    };
+  }, [sleepTimerInterval]);
+
   return (
     <div className="min-h-screen bg-background">
       <div
@@ -128,6 +165,15 @@ export default function Home() {
                 currentStation ? favorites.includes(currentStation.id) : false
               }
             />
+            <Button
+              onClick={() => setSleepTimerOpen(true)}
+              variant="outline"
+              size="sm"
+              className="w-full mt-4 border-border hover:border-accent/50"
+            >
+              <Clock className="w-4 h-4 mr-2" />
+              {sleepTimerMinutes ? `Timer: ${sleepTimerMinutes}m` : "Sleep Timer"}
+            </Button>
           </div>
 
           <div className="lg:col-span-2">

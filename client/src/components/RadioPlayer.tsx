@@ -56,11 +56,23 @@ export default function RadioPlayer({
       />
 
       <div className="text-center mb-6">
-        <h2 className="text-lg md:text-xl font-display font-bold text-foreground mb-2">
+        <h2 className="text-lg md:text-xl font-display font-bold text-foreground mb-4">
           Now Playing
         </h2>
+        
         {station ? (
           <div>
+            {station.logo && (
+              <div className="mb-4 flex justify-center">
+                <div className="w-24 h-24 md:w-32 md:h-32 rounded-lg overflow-hidden border-2 border-accent/30 bg-muted flex items-center justify-center">
+                  <img
+                    src={station.logo}
+                    alt={station.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
             <p className="text-lg md:text-xl font-bold text-accent mb-1">
               {station.name}
             </p>

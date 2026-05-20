@@ -14,6 +14,7 @@ export const radioStations: RadioStation[] = [
   {
     id: "rotana-classic",
     name: "Rotana Classic",
+    logo: "https://via.placeholder.com/200?text=Rotana+Classic",
     category: "Music",
     language: "Arabic",
     country: "Saudi Arabia",
