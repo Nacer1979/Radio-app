@@ -150,14 +150,30 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-background" />
 
         <div className="relative h-full flex flex-col items-center justify-center text-center px-4">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Radio className="w-8 h-8 md:w-10 md:h-10 text-accent" />
+          <div className="flex flex-col items-center justify-center gap-4 mb-4">
+            <svg
+              viewBox="0 0 200 200"
+              className="w-24 h-24 md:w-32 md:h-32 text-accent"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle cx="100" cy="100" r="90" className="text-cyan-400" stroke="currentColor" strokeWidth="3"/>
+              <circle cx="100" cy="100" r="50" fill="white" opacity="0.1"/>
+              <path d="M 100 60 Q 105 60 105 70 Q 105 80 100 85 Q 95 80 95 70 Q 95 60 100 60" fill="white" opacity="0.8"/>
+              <rect x="80" y="75" width="3" height="15" fill="white" opacity="0.8"/>
+              <rect x="85" y="70" width="3" height="20" fill="white" opacity="0.8"/>
+              <rect x="90" y="68" width="3" height="22" fill="white" opacity="0.8"/>
+              <rect x="107" y="75" width="3" height="15" fill="white" opacity="0.8"/>
+              <rect x="112" y="70" width="3" height="20" fill="white" opacity="0.8"/>
+              <rect x="117" y="68" width="3" height="22" fill="white" opacity="0.8"/>
+            </svg>
             <h1 className="text-3xl md:text-5xl font-display font-bold text-white">
               Radio World
             </h1>
           </div>
           <p className="text-base md:text-lg text-gray-200 max-w-2xl">
-            Listen to the best radio stations from around the world
+            LIVE • MUSIC • NEWS
           </p>
         </div>
       </div>
